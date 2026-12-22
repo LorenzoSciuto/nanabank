@@ -38,6 +38,13 @@ Requires Flutter (stable) and, for Android, the Android SDK.
 
 On the PC the database lives in `.dart_tool/sqflite_common_ffi/databases/`.
 
+## Releases
+
+Every push to `main` runs `.github/workflows/release.yml`: analyze, tests,
+signed release APK, and a GitHub Release (`v<version>-build.<run>`) with the
+APK attached. Download it from the repository's Releases page and install it
+on the phone; each build installs over the previous one.
+
 ## Documentation
 
 - [doc/features.md](doc/features.md): how interest, deposits and catch-up work.

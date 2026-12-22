@@ -52,6 +52,18 @@ screen ad hoc. Check a UI change with a screenshot before calling it done.
   Claude Code", no session links) in commits, PRs, tags or release notes.
 - Commit messages in English.
 
+## Release (CI)
+
+- Push to `main` → `.github/workflows/release.yml` tests, builds a signed APK
+  and publishes a GitHub Release. versionCode = workflow run number;
+  versionName = `version` in pubspec.yaml (bump it for a visible new version).
+- Signing key: `~/.keystores/nanabank-release.jks` (alias `nanabank`), never in
+  the repo. Locally `android/key.properties` (git-ignored) points to it; CI
+  rebuilds it from the secrets `ANDROID_KEYSTORE_BASE64` and
+  `ANDROID_KEYSTORE_PASSWORD`. Losing the key means the app can no longer be
+  updated in place: keep a backup.
+- Keep the actions in the workflow on their latest release tags.
+
 ## Commands
 
 ```bash
