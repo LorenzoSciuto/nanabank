@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/LorenzoSciuto/nanabank/actions/workflows/release.yml"><img alt="Release" src="https://github.com/LorenzoSciuto/nanabank/actions/workflows/release.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-black"></a>
   <a href="https://github.com/LorenzoSciuto/nanabank/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/LorenzoSciuto/nanabank?color=black"></a>
   <img alt="Flutter 3.50" src="https://img.shields.io/badge/Flutter-3.50-black?logo=flutter">
   <img alt="Dart 3.14" src="https://img.shields.io/badge/Dart-3.14-black?logo=dart">
@@ -92,6 +93,10 @@ doc/               feature and architecture notes
 - [doc/features.md](doc/features.md): how interest, automatic deposits, catch-up and history work.
 - [doc/architecture.md](doc/architecture.md): layers, state management, data model, design.
 - [AGENTS.md](AGENTS.md): rules for anyone (human or AI) changing the code.
+
+## License
+
+[MIT](LICENSE) © 2026 Lorenzo Sciuto.
 
 ## Credits
 
