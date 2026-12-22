@@ -1,0 +1,71 @@
+{
+  "@@locale": "en",
+  "appTitle": "nanabank",
+  "wallets": "Wallets",
+  "noWallets": "No wallets yet. Create the first one.",
+  "newWallet": "New wallet",
+  "editWallet": "Edit wallet",
+  "name": "Name",
+  "annualInterest": "Annual interest %",
+  "interestPerYear": "{rate}% per year, paid monthly",
+  "@interestPerYear": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "deleteWalletConfirm": "Delete \"{name}\" and all its history?",
+  "@deleteWalletConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addMoney": "Add",
+  "deductMoney": "Deduct",
+  "amount": "Amount",
+  "reason": "Reason",
+  "required": "Required",
+  "invalidAmount": "Enter a positive amount",
+  "invalidRate": "Enter a rate between 0 and 100",
+  "insufficientFunds": "Not enough money in this wallet",
+  "history": "History",
+  "noTransactions": "No movements yet",
+  "interest": "Interest",
+  "recurring": "Recurring deposits",
+  "noRecurring": "None",
+  "newRecurring": "New recurring deposit",
+  "weekly": "Weekly",
+  "monthly": "Monthly",
+  "firstPayment": "First payment: {date}",
+  "@firstPayment": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "nextPayment": "{period} · next {date}",
+  "@nextPayment": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settings": "Settings",
+  "language": "Language",
+  "systemLanguage": "System",
+  "english": "English",
+  "italian": "Italiano",
+  "total": "Total",
+  "balance": "Balance"
+}
