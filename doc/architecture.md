@@ -33,7 +33,10 @@ lib/
   multi-step write (movement, catch-up) in a transaction.
 - **presentation**: widgets read `FutureProvider`s; every write goes through
   `mutate()`, which writes, runs catch-up, then invalidates the wallet
-  providers so all screens refresh.
+  providers so all screens refresh. The history is one provider family keyed
+  by a `TransactionQuery` record (wallet, search, filter, limit); paging grows
+  the limit, and the page keeps the previous rows visible while the next
+  query loads.
 
 The settings feature has no domain layer: it only stores the language code.
 
@@ -42,7 +45,7 @@ The settings feature has no domain layer: it only stores the language code.
 | table | columns |
 |---|---|
 | `wallets` | id, name, annual_rate, balance_cents, next_interest_at |
-| `transactions` | id, wallet_id → wallets (cascade), amount_cents (signed), reason, kind (manual/recurring/interest), created_at |
+| `transactions` (indexed on wallet_id, created_at) | id, wallet_id → wallets (cascade), amount_cents (signed), reason, kind (manual/recurring/interest), created_at |
 | `recurring_rules` | id, wallet_id → wallets (cascade), amount_cents, reason, period (weekly/monthly), next_run_at |
 | `settings` | key, value |
 

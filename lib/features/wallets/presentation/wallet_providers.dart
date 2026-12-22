@@ -19,9 +19,23 @@ final walletProvider = FutureProvider.family<Wallet, int>(
   (ref, id) => ref.watch(walletRepositoryProvider).wallet(id),
 );
 
+typedef TransactionQuery = ({
+  int walletId,
+  String search,
+  TransactionFilter filter,
+  int limit,
+});
+
 final transactionsProvider =
-    FutureProvider.family<List<WalletTransaction>, int>(
-      (ref, id) => ref.watch(walletRepositoryProvider).transactions(id),
+    FutureProvider.family<List<WalletTransaction>, TransactionQuery>(
+      (ref, q) => ref
+          .watch(walletRepositoryProvider)
+          .transactions(
+            q.walletId,
+            search: q.search,
+            filter: q.filter,
+            limit: q.limit,
+          ),
     );
 
 final rulesProvider = FutureProvider.family<List<RecurringRule>, int>(

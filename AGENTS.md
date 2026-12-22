@@ -46,7 +46,10 @@ screen ad hoc. Check a UI change with a screenshot before calling it done.
 
 ## Git
 
-- Remote: private GitHub repo `LorenzoSciuto/nanabank`, branch `main`.
+- Remote: public GitHub repo `LorenzoSciuto/nanabank`, branch `main`.
+- The repo is public: never commit secrets, keystores, `key.properties`,
+  personal data, local paths or e-mail addresses. Commits use the GitHub
+  noreply address set in this repo's git config.
 - Commits and pushes are the owner's own: use the configured git identity and
   never add AI attribution (no `Co-Authored-By: Claude`, no "Generated with
   Claude Code", no session links) in commits, PRs, tags or release notes.

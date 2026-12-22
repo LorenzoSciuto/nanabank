@@ -36,5 +36,13 @@
   "english": "English",
   "italian": "Italiano",
   "total": "Totale",
-  "balance": "Saldo"
+  "balance": "Saldo",
+  "seeAll": "Vedi tutti",
+  "searchReason": "Cerca per motivo",
+  "filterAll": "Tutti",
+  "filterDeposits": "Aggiunte",
+  "filterDeductions": "Prelievi",
+  "filterRecurring": "Automatici",
+  "loadMore": "Carica altri",
+  "noResults": "Nessun movimento trovato"
 }

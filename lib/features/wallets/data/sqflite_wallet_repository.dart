@@ -46,13 +46,35 @@ class SqfliteWalletRepository implements WalletRepository {
       _db.delete('wallets', where: 'id = ?', whereArgs: [id]);
 
   @override
-  Future<List<WalletTransaction>> transactions(int walletId) async =>
-      (await _db.query(
-        'transactions',
-        where: 'wallet_id = ?',
-        whereArgs: [walletId],
-        orderBy: 'created_at DESC, id DESC',
-      )).map(transactionFromRow).toList();
+  Future<List<WalletTransaction>> transactions(
+    int walletId, {
+    String search = '',
+    TransactionFilter filter = TransactionFilter.all,
+    int? limit,
+  }) async {
+    final where = ['wallet_id = ?'];
+    final args = <Object?>[walletId];
+    final kindClause = switch (filter) {
+      TransactionFilter.all => null,
+      TransactionFilter.deposits => "kind = 'manual' AND amount_cents > 0",
+      TransactionFilter.deductions => 'amount_cents < 0',
+      TransactionFilter.interest => "kind = 'interest'",
+      TransactionFilter.recurring => "kind = 'recurring'",
+    };
+    if (kindClause != null) where.add(kindClause);
+    if (search.trim().isNotEmpty) {
+      where.add(r"reason LIKE ? ESCAPE '\'");
+      args.add(_containsPattern(search.trim()));
+    }
+    final rows = await _db.query(
+      'transactions',
+      where: where.join(' AND '),
+      whereArgs: args,
+      orderBy: 'created_at DESC, id DESC',
+      limit: limit,
+    );
+    return rows.map(transactionFromRow).toList();
+  }
 
   @override
   Future<void> addMovement(int walletId, int amountCents, String reason) =>
@@ -164,4 +186,8 @@ class SqfliteWalletRepository implements WalletRepository {
     where: 'id = ?',
     whereArgs: [walletId],
   );
+
+  /// LIKE pattern matching [text] anywhere, with its wildcards escaped.
+  static String _containsPattern(String text) =>
+      '%${text.replaceAllMapped(RegExp(r'[\\%_]'), (m) => '\\${m[0]}')}%';
 }

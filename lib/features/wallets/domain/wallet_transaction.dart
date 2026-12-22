@@ -1,5 +1,8 @@
 enum TransactionKind { manual, recurring, interest }
 
+/// What the history page can narrow the movements down to.
+enum TransactionFilter { all, deposits, deductions, interest, recurring }
+
 class WalletTransaction {
   const WalletTransaction({
     required this.id,

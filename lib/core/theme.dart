@@ -112,6 +112,13 @@ ThemeData buildTheme() {
     segmentedButtonTheme: const SegmentedButtonThemeData(
       style: ButtonStyle(shape: WidgetStatePropertyAll(square)),
     ),
+    chipTheme: ChipThemeData(
+      shape: const RoundedRectangleBorder(side: BorderSide(color: hairline)),
+      showCheckmark: false,
+      color: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? Colors.black : Colors.white,
+      ),
+    ),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
       backgroundColor: Colors.black,
       foregroundColor: Colors.white,

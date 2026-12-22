@@ -127,4 +127,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get balance => 'Balance';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get searchReason => 'Search by reason';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterDeposits => 'Added';
+
+  @override
+  String get filterDeductions => 'Deducted';
+
+  @override
+  String get filterRecurring => 'Automatic';
+
+  @override
+  String get loadMore => 'Load more';
+
+  @override
+  String get noResults => 'No movements match';
 }

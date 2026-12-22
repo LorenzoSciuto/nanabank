@@ -42,6 +42,20 @@ the deposit goes first. All of it is written in one database transaction, so
 an interrupted catch-up leaves nothing half-done, and running it twice adds
 nothing.
 
+## History
+
+Every movement is a row in the history: manual additions and deductions with
+their reason, automatic deposits with the rule's reason, and interest
+payments, each dated on the day it happened or fell due.
+
+The wallet page shows the latest five. *See all* opens the full history:
+
+- **Search** matches the reason (case-insensitive; `%` and `_` are taken
+  literally).
+- **Filters**: all, added (manual deposits), deducted, interest, automatic.
+- **Paging**: 30 rows at a time, *Load more* fetches the next 30. Search and
+  filters run in SQLite, so the list stays fast however long it gets.
+
 ## Language
 
 Settings → Language: System, English or Italiano. The choice is saved in the

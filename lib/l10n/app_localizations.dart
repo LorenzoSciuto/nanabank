@@ -316,6 +316,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Balance'**
   String get balance;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @searchReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by reason'**
+  String get searchReason;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @filterDeposits.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get filterDeposits;
+
+  /// No description provided for @filterDeductions.
+  ///
+  /// In en, this message translates to:
+  /// **'Deducted'**
+  String get filterDeductions;
+
+  /// No description provided for @filterRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get filterRecurring;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get loadMore;
+
+  /// No description provided for @noResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No movements match'**
+  String get noResults;
 }
 
 class _AppLocalizationsDelegate

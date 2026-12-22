@@ -46,3 +46,19 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Signing material and secrets: never commit (CI gets them from GitHub secrets)
+key.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+.env
+.env.*
+
+# Local databases from running on the PC
+*.db
+*.db-journal
+
+# Editor folders
+.vscode/

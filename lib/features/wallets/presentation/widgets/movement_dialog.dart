@@ -3,14 +3,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/money.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/wallet_repository.dart';
+import '../../domain/wallet.dart';
 import '../wallet_providers.dart';
 
 /// Adds money to, or deducts it from, a wallet; both need a reason.
 Future<void> showMovementDialog(
   BuildContext context,
   WidgetRef ref,
-  int walletId, {
+  Wallet wallet, {
   required bool deduct,
 }) {
   final l = AppLocalizations.of(context);
@@ -21,22 +21,24 @@ Future<void> showMovementDialog(
   Future<void> save(BuildContext dialogContext) async {
     if (!formKey.currentState!.validate()) return;
     final cents = parseCents(amount.text)!;
-    try {
-      await mutate(
-        ref,
-        (repo) => repo.addMovement(
-          walletId,
-          deduct ? -cents : cents,
-          reason.text.trim(),
-        ),
-      );
-      if (dialogContext.mounted) Navigator.pop(dialogContext);
-    } on InsufficientFundsException {
-      if (dialogContext.mounted) {
-        ScaffoldMessenger.of(dialogContext)
-            .showSnackBar(SnackBar(content: Text(l.insufficientFunds)));
-      }
-    }
+    await mutate(
+      ref,
+      (repo) => repo.addMovement(
+        wallet.id,
+        deduct ? -cents : cents,
+        reason.text.trim(),
+      ),
+    );
+    if (dialogContext.mounted) Navigator.pop(dialogContext);
+  }
+
+  // The balance can only drop through this dialog, so checking the shown one is
+  // safe; the repository still refuses a negative balance.
+  String? validateAmount(String? text) {
+    final cents = parseCents(text!);
+    if (cents == null) return l.invalidAmount;
+    if (deduct && cents > wallet.balanceCents) return l.insufficientFunds;
+    return null;
   }
 
   return showDialog(
@@ -55,7 +57,7 @@ Future<void> showMovementDialog(
                 decimal: true,
               ),
               decoration: InputDecoration(labelText: l.amount, suffixText: '€'),
-              validator: (v) => parseCents(v!) == null ? l.invalidAmount : null,
+              validator: validateAmount,
             ),
             const SizedBox(height: 16),
             TextFormField(

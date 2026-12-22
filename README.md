@@ -1,37 +1,61 @@
 <p align="center"><img src="assets/logo/logo.png" width="96" alt="nanabank logo"></p>
 
-# nanabank
+<h1 align="center">nanabank</h1>
 
-A small Android app to keep track of a child's money.
+<p align="center">A small, private pocket-money bank for a child, on Android.</p>
+
+<p align="center">
+  <a href="https://github.com/LorenzoSciuto/nanabank/actions/workflows/release.yml"><img alt="Release" src="https://github.com/LorenzoSciuto/nanabank/actions/workflows/release.yml/badge.svg"></a>
+  <a href="https://github.com/LorenzoSciuto/nanabank/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/LorenzoSciuto/nanabank?color=black"></a>
+  <img alt="Flutter 3.50" src="https://img.shields.io/badge/Flutter-3.50-black?logo=flutter">
+  <img alt="Dart 3.14" src="https://img.shields.io/badge/Dart-3.14-black?logo=dart">
+  <img alt="Android 7.0+ (API 24), target API 36" src="https://img.shields.io/badge/Android-API%2024%2B%20%C2%B7%20target%2036-black?logo=android">
+  <img alt="Riverpod 3.5" src="https://img.shields.io/badge/Riverpod-3.5-black">
+  <img alt="SQLite via sqflite 2.4" src="https://img.shields.io/badge/SQLite-sqflite%202.4-black?logo=sqlite">
+  <img alt="Gradle 9.9, AGP 9.5, Kotlin 2.5" src="https://img.shields.io/badge/Gradle%209.9%20%C2%B7%20AGP%209.5%20%C2%B7%20Kotlin%202.5-black?logo=gradle">
+  <img alt="Java 25" src="https://img.shields.io/badge/Java%20(CI)-25-black?logo=openjdk">
+</p>
 
 ## Why
 
 Pocket money, birthday gifts and small purchases get lost when they live in a
-drawer or in a parent's memory. nanabank keeps one honest ledger per "wallet"
-(savings, holidays, a toy to buy...) and teaches two ideas a child can see
-grow: **saving regularly** and **earning interest**.
+drawer or in a parent's memory. nanabank keeps one honest ledger per *wallet*
+(savings, a holiday, a toy to buy...) and makes two ideas visible to a child:
+**saving regularly** and **earning interest**.
 
-- **Several wallets**, each with its own balance and history.
-- **Interest**: every wallet has a yearly rate, paid **monthly** (one twelfth
-  of the yearly rate on the balance of that day), so it compounds.
+## Features
+
+- **Several wallets**, each with its own balance, yearly interest rate and history.
+- **Interest paid monthly on a yearly rate**: each month the wallet earns
+  one twelfth of its rate on that day's balance, so it compounds.
 - **Add and deduct money**, always with a reason, so every cent is explained.
+  A wallet can never go below zero.
 - **Automatic deposits**, weekly or monthly (e.g. pocket money every Saturday).
-- **Always up to date**: every time the app is opened or brought back, it
-  applies the interest and deposits that fell due, in date order, even after
-  months away.
-- **Private**: everything stays in a local database on the phone. No account,
-  no network.
-- **Italian and English**, chosen in Settings (or follow the system).
-- Black and white, minimal, nothing to distract.
+- **Always up to date**: whenever the app is opened or brought back, it applies
+  every interest payment and automatic deposit that fell due, in date order,
+  even after months away. Each one appears in the history on its due date.
+- **History**: the wallet shows the latest movements; *See all* opens the full
+  history with search by reason, filters (added, deducted, interest, automatic)
+  and paging.
+- **Private**: everything stays in a local SQLite database on the phone. No
+  account, no network, no tracking.
+- **English and Italian**, chosen in Settings (or following the system).
+- **Black and white**, minimal design with the Inter typeface.
 
-## Run it
+## Install
 
-Requires Flutter (stable) and, for Android, the Android SDK.
+Download the APK of the [latest release](https://github.com/LorenzoSciuto/nanabank/releases/latest)
+on the phone and open it (allow installing from this source when asked). Each
+new release installs over the previous one and keeps the data.
+
+## Develop
+
+Requires the Flutter stable SDK and, for Android, the Android SDK.
 
 ```bash
 ./start.sh            # run on the PC (Linux desktop window)
 ./start.sh android    # run on a connected phone, or boot the emulator (AVD=Medium_Phone)
-./start.sh test       # analyze + unit tests
+./start.sh test       # static analysis + unit tests
 ./start.sh apk        # release APK in build/app/outputs/flutter-apk/
 ./start.sh outdated   # show dependencies that are behind
 ```
@@ -40,13 +64,36 @@ On the PC the database lives in `.dart_tool/sqflite_common_ffi/databases/`.
 
 ## Releases
 
-Every push to `main` runs `.github/workflows/release.yml`: analyze, tests,
-signed release APK, and a GitHub Release (`v<version>-build.<run>`) with the
-APK attached. Download it from the repository's Releases page and install it
-on the phone; each build installs over the previous one.
+Every push to `main` runs [`.github/workflows/release.yml`](.github/workflows/release.yml):
+analysis, tests, a signed release APK and a GitHub Release named
+`v<version>-build.<run>` with the APK attached. The run number is the Android
+`versionCode`; the version name comes from `pubspec.yaml`.
+
+The signing key is never in the repository: CI reads it from the repository
+secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD`. Locally,
+`android/key.properties` (git-ignored) points to it; without that file release
+builds fall back to the debug key.
+
+## Project layout
+
+```
+lib/
+  core/            database, money helpers, theme, shared widgets
+  features/
+    wallets/       domain (entities, accrual rules) · data (sqflite) · presentation
+    settings/      language choice
+  l10n/            app_en.arb, app_it.arb
+test/              accrual rules and repository tests
+doc/               feature and architecture notes
+```
 
 ## Documentation
 
-- [doc/features.md](doc/features.md): how interest, deposits and catch-up work.
-- [doc/architecture.md](doc/architecture.md): layers, folders, data model.
+- [doc/features.md](doc/features.md): how interest, automatic deposits, catch-up and history work.
+- [doc/architecture.md](doc/architecture.md): layers, state management, data model, design.
 - [AGENTS.md](AGENTS.md): rules for anyone (human or AI) changing the code.
+
+## Credits
+
+Typeface: [Inter](https://rsms.me/inter/) by Rasmus Andersson, SIL Open Font
+License 1.1 (`assets/fonts/Inter-LICENSE.txt`).

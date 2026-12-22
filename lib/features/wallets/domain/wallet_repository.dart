@@ -11,7 +11,13 @@ abstract interface class WalletRepository {
   Future<void> updateWallet(int id, String name, double annualRatePercent);
   Future<void> deleteWallet(int id);
 
-  Future<List<WalletTransaction>> transactions(int walletId);
+  /// Newest first. [search] matches the reason; [limit] caps the page size.
+  Future<List<WalletTransaction>> transactions(
+    int walletId, {
+    String search = '',
+    TransactionFilter filter = TransactionFilter.all,
+    int? limit,
+  });
 
   /// Throws [InsufficientFundsException] if a deduction exceeds the balance.
   Future<void> addMovement(int walletId, int amountCents, String reason);

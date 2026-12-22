@@ -67,5 +67,13 @@
   "english": "English",
   "italian": "Italiano",
   "total": "Total",
-  "balance": "Balance"
+  "balance": "Balance",
+  "seeAll": "See all",
+  "searchReason": "Search by reason",
+  "filterAll": "All",
+  "filterDeposits": "Added",
+  "filterDeductions": "Deducted",
+  "filterRecurring": "Automatic",
+  "loadMore": "Load more",
+  "noResults": "No movements match"
 }

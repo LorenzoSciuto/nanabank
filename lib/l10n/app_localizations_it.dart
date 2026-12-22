@@ -128,4 +128,28 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get balance => 'Saldo';
+
+  @override
+  String get seeAll => 'Vedi tutti';
+
+  @override
+  String get searchReason => 'Cerca per motivo';
+
+  @override
+  String get filterAll => 'Tutti';
+
+  @override
+  String get filterDeposits => 'Aggiunte';
+
+  @override
+  String get filterDeductions => 'Prelievi';
+
+  @override
+  String get filterRecurring => 'Automatici';
+
+  @override
+  String get loadMore => 'Carica altri';
+
+  @override
+  String get noResults => 'Nessun movimento trovato';
 }
