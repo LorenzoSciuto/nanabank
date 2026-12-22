@@ -37,6 +37,13 @@ Stay behind only for a stated reason, written here.
 - Interest: yearly rate, paid monthly (`rate / 12`), on the balance of the day.
 - Changes to `accrue()` or the repository need a test in `test/`.
 
+## Disclaimer
+
+The app is not a bank: never add wording, features or integrations that make it
+look like one (real accounts, payments, bank links), and keep the README
+disclaimer true (data only on the phone, no cloud, no account) when features
+change.
+
 ## Design
 
 Simple but polished. Black and white only: no accent colours, square corners,
@@ -58,8 +65,11 @@ screen ad hoc. Check a UI change with a screenshot before calling it done.
 ## Release (CI)
 
 - Push to `main` → `.github/workflows/release.yml` tests, builds a signed APK
-  and publishes a GitHub Release. versionCode = workflow run number;
-  versionName = `version` in pubspec.yaml (bump it for a visible new version).
+  and publishes the GitHub Release `v<major>.<minor>.<patch>`.
+- Versioning: patch is automatic (next free `v<major>.<minor>.*` tag, computed
+  in CI, never committed). Major and minor are bumped by hand in
+  `pubspec.yaml` (`version: 0.2.0+1`), only when the owner asks.
+  versionCode = workflow run number.
 - Signing key: `~/.keystores/nanabank-release.jks` (alias `nanabank`), never in
   the repo. Locally `android/key.properties` (git-ignored) points to it; CI
   rebuilds it from the secrets `ANDROID_KEYSTORE_BASE64` and

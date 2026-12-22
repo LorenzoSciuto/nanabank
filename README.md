@@ -24,6 +24,11 @@ drawer or in a parent's memory. nanabank keeps one honest ledger per *wallet*
 (savings, a holiday, a toy to buy...) and makes two ideas visible to a child:
 **saving regularly** and **earning interest**.
 
+> [!IMPORTANT]
+> **nanabank is not a bank.** It is a notebook for keeping track of a child's
+> pocket money, with no real money, account or institution behind it.
+> Read the [disclaimer](#disclaimer) before relying on it.
+
 ## Features
 
 - **Several wallets**, each with its own balance, yearly interest rate and history.
@@ -63,12 +68,19 @@ Requires the Flutter stable SDK and, for Android, the Android SDK.
 
 On the PC the database lives in `.dart_tool/sqflite_common_ffi/databases/`.
 
-## Releases
+## Releases and versioning
 
 Every push to `main` runs [`.github/workflows/release.yml`](.github/workflows/release.yml):
-analysis, tests, a signed release APK and a GitHub Release named
-`v<version>-build.<run>` with the APK attached. The run number is the Android
-`versionCode`; the version name comes from `pubspec.yaml`.
+analysis, tests, a signed release APK and a GitHub Release `v<major>.<minor>.<patch>`
+with the APK attached.
+
+- **patch** goes up by one on every release, automatically (`0.1.0`, `0.1.1`, ...).
+  CI computes it from the existing tags; nothing is committed by CI.
+- **major** and **minor** are bumped by hand in `pubspec.yaml`
+  (`version: 0.2.0+1`); the next release is then `0.2.0`. The patch and build
+  number written there are ignored by CI.
+- The Android `versionCode` is the workflow run number, so every release
+  installs over the previous one.
 
 The signing key is never in the repository: CI reads it from the repository
 secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD`. Locally,
@@ -93,6 +105,36 @@ doc/               feature and architecture notes
 - [doc/features.md](doc/features.md): how interest, automatic deposits, catch-up and history work.
 - [doc/architecture.md](doc/architecture.md): layers, state management, data model, design.
 - [AGENTS.md](AGENTS.md): rules for anyone (human or AI) changing the code.
+
+## Disclaimer
+
+**Not a bank, not real money.** nanabank is a personal bookkeeping and
+teaching tool. It does not hold, move or guarantee any money. Balances are
+only numbers typed in by the user; the real money stays wherever the family
+keeps it.
+
+**No link to any bank or financial institution.** nanabank is not affiliated
+with, endorsed by or connected to any bank, credit institution, payment
+service or financial authority, and is not a regulated financial product.
+
+**Interest is simulated.** The interest shown is calculated by the app from a
+rate the user chooses, to teach how saving and compound interest work. It is
+not a real return, not an offer and not financial advice. Nobody pays it
+except whoever decides to honour it.
+
+**Your data lives only on the phone.** There is no nanabank server, cloud or
+account, and no one but the phone's owner can see or recover the data.
+Uninstalling the app, clearing its storage, resetting or losing the phone can
+**permanently delete every wallet and its history**. Android's own device
+backup, when enabled on the phone, may include the app's data, but it is not
+guaranteed and should not be relied on. Keep a separate note of important
+balances.
+
+**No warranty, no liability.** The software is provided "as is", without
+warranty of any kind, as stated in the [MIT license](LICENSE). The authors are
+not responsible for lost data, calculation errors, disagreements over pocket
+money or any other damage arising from its use. Using it means accepting
+these terms; a responsible adult remains in charge of the child's real money.
 
 ## License
 
