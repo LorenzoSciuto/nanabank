@@ -46,7 +46,7 @@ screen ad hoc. Check a UI change with a screenshot before calling it done.
 
 ## Git
 
-- Remote: private GitHub repo `thegoodflow/nanabank`, branch `main`.
+- Remote: private GitHub repo `LorenzoSciuto/nanabank`, branch `main`.
 - Commits and pushes are the owner's own: use the configured git identity and
   never add AI attribution (no `Co-Authored-By: Claude`, no "Generated with
   Claude Code", no session links) in commits, PRs, tags or release notes.
